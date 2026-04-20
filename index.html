@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Samriddh ✦</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Raleway:wght@100;200;300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#C8961E;--gold2:#F5C842;--gold3:#FDE68A;--gold4:#7B5A0A;
+  --black:#04030A;--dark:#090712;--deep:#0E0B1A;--mid:#151222;
+  --cream:#FDF6E3;--offwhite:#EDE5C8;--muted:#8B7D55;
+}
+html{scroll-behavior:smooth;font-size:16px;}
+body{background:var(--black);color:var(--cream);font-family:'Raleway',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
+::selection{background:var(--gold);color:var(--black);}
+
+/* CURSOR */
+#cur{position:fixed;width:12px;height:12px;background:var(--gold2);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s;mix-blend-mode:screen;}
+#cur2{position:fixed;width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,opacity .3s;opacity:.4;}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--black);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s ease,visibility .8s;}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none;}
+.loader-ring{width:100px;height:100px;border-radius:50%;border:1px solid rgba(200,150,30,.15);border-top-color:var(--gold);animation:spin 1.2s linear infinite;position:relative;}
+.loader-ring::after{content:'';position:absolute;inset:8px;border-radius:50%;border:1px solid rgba(200,150,30,.08);border-bottom-color:var(--gold2);animation:spin 1.8s linear infinite reverse;}
+.loader-text{font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.6em;color:var(--gold);margin-top:2rem;text-transform:uppercase;animation:pulse 1.5s ease-in-out infinite;}
+.loader-pct{font-family:'Cinzel Decorative',serif;font-size:2.5rem;color:var(--gold2);margin-top:1rem;font-weight:700;}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes pulse{0%,100%{opacity:.4;}50%{opacity:1;}}
+
+/* CANVAS */
+#bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:1.5rem 4rem;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to bottom,rgba(4,3,10,.9),transparent);backdrop-filter:blur(6px);transform:translateY(-100%);transition:transform .8s cubic-bezier(.16,1,.3,1);}
+nav.in{transform:translateY(0);}
+.nav-logo{font-family:'Cinzel Decorative',serif;font-size:.85rem;letter-spacing:.25em;color:var(--gold);text-transform:uppercase;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.4em;color:var(--offwhite);text-decoration:none;text-transform:uppercase;position:relative;padding-bottom:4px;transition:color .3s;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:width .4s ease;}
+.nav-links a:hover{color:var(--gold);}
+.nav-links a:hover::after{width:100%;}
+
+/* HERO */
+#hero{min-height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;overflow:hidden;z-index:1;}
+.hero-glow{position:absolute;width:900px;height:900px;background:radial-gradient(circle,rgba(200,150,30,.12) 0%,transparent 70%);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);animation:breathe 4s ease-in-out infinite;pointer-events:none;}
+@keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(1);}50%{transform:translate(-50%,-50%) scale(1.12);}}
+.hero-tag{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.7em;color:var(--gold);text-transform:uppercase;margin-bottom:2.5rem;opacity:0;animation:riseIn .9s .4s forwards;}
+.hero-crown{font-size:3rem;display:block;margin-bottom:1rem;opacity:0;animation:scaleIn .8s .2s forwards;filter:drop-shadow(0 0 30px var(--gold));}
+.hero-name{font-family:'Cinzel Decorative',serif;font-size:clamp(3.5rem,13vw,10rem);font-weight:900;line-height:.95;letter-spacing:.02em;background:linear-gradient(160deg,#7B5A0A 0%,#C8961E 25%,#F5C842 45%,#FDE68A 55%,#F5C842 70%,#C8961E 85%,#7B5A0A 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:metalShimmer 4s linear infinite,riseIn 1.2s .6s forwards;opacity:0;filter:drop-shadow(0 0 60px rgba(200,150,30,.3));}
+@keyframes metalShimmer{0%{background-position:0% center;}100%{background-position:200% center;}}
+.hero-year{font-family:'Cinzel',serif;font-size:clamp(1rem,3vw,1.8rem);letter-spacing:.6em;color:var(--gold3);margin-top:.8rem;opacity:0;animation:riseIn 1s .9s forwards;}
+.hero-divider{display:flex;align-items:center;gap:1rem;margin:2.5rem 0;opacity:0;animation:riseIn .9s 1.1s forwards;}
+.hero-divider .hline{width:100px;height:1px;background:linear-gradient(to right,transparent,var(--gold));}
+.hero-divider .hline.r{background:linear-gradient(to left,transparent,var(--gold));}
+.hero-divider svg{width:24px;height:24px;fill:var(--gold);}
+.hero-sub{font-size:clamp(.95rem,2vw,1.2rem);line-height:1.9;color:#C4B07A;max-width:600px;font-weight:200;opacity:0;animation:riseIn 1s 1.3s forwards;}
+.hero-typed{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.2rem,2.5vw,1.6rem);color:var(--gold2);margin-top:1.5rem;min-height:2.5rem;opacity:0;animation:riseIn .8s 1.5s forwards;}
+.cursor-blink{display:inline-block;width:2px;height:1.2em;background:var(--gold2);margin-left:3px;animation:blink .7s infinite;vertical-align:middle;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+.scroll-cta{position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.8rem;opacity:0;animation:riseIn 1s 2.5s forwards;}
+.scroll-cta span{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.5em;color:var(--gold);text-transform:uppercase;}
+.scroll-bar{width:1px;height:60px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollDown 2s ease-in-out infinite;}
+@keyframes scrollDown{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform:scaleY(1);transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+@keyframes riseIn{from{opacity:0;transform:translateY(35px);}to{opacity:1;transform:translateY(0);}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.5);}to{opacity:1;transform:scale(1);}}
+
+/* SECTION BASE */
+.section{position:relative;z-index:1;padding:8rem 2rem;}
+.section-inner{max-width:1100px;margin:0 auto;}
+.sec-tag{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.55em;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;}
+.sec-tag::after{content:'';width:80px;height:1px;background:linear-gradient(to right,var(--gold),transparent);}
+.sec-h{font-family:'Cinzel Decorative',serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:700;line-height:1.1;margin-bottom:3rem;background:linear-gradient(135deg,var(--gold),var(--gold2),var(--gold3),var(--gold2),var(--gold));background-size:300% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:metalShimmer 6s linear infinite;}
+.sec-h em{font-family:'Playfair Display',serif;font-style:italic;font-size:.75em;}
+.g-rule{border:none;height:1px;background:linear-gradient(to right,transparent,rgba(200,150,30,.5),transparent);margin:0;}
+
+/* TRAITS */
+#traits{background:linear-gradient(to bottom,var(--black),var(--deep),var(--black));}
+.traits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;perspective:1200px;}
+.trait-card{background:linear-gradient(145deg,rgba(25,20,40,.9),rgba(15,12,25,.95));border:1px solid rgba(200,150,30,.18);border-radius:3px;padding:2.8rem 2.2rem;position:relative;overflow:hidden;transition:box-shadow .4s,border-color .4s,transform .5s ease;will-change:transform;opacity:0;cursor:default;}
+.trait-card.reveal{animation:cardIn .7s forwards;}
+@keyframes cardIn{to{opacity:1;transform:translateY(0);}}
+.trait-card{transform:translateY(40px);}
+.trait-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(200,150,30,.07),transparent);pointer-events:none;}
+.trait-card::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(245,200,66,.07),transparent);transition:left .7s ease;pointer-events:none;}
+.trait-card:hover::after{left:150%;}
+.trait-card:hover{border-color:rgba(200,150,30,.55);box-shadow:0 25px 70px rgba(200,150,30,.12),0 0 0 1px rgba(200,150,30,.08);}
+.trait-icon{font-size:2.8rem;margin-bottom:1.4rem;display:block;filter:drop-shadow(0 0 15px var(--gold));}
+.trait-card h3{font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.18em;color:var(--gold2);margin-bottom:1rem;text-transform:uppercase;}
+.trait-card p{font-size:.98rem;line-height:1.75;color:#A89060;font-weight:200;}
+.trait-num{position:absolute;bottom:1.5rem;right:2rem;font-family:'Cinzel Decorative',serif;font-size:3.5rem;color:rgba(200,150,30,.06);font-weight:900;line-height:1;pointer-events:none;}
+.trait-card.big{grid-column:span 2;display:flex;gap:2rem;align-items:flex-start;}
+.trait-card.big .trait-body{flex:1;}
+
+/* WISHES */
+#wishes{background:var(--deep);}
+.wish-list{display:flex;flex-direction:column;gap:0;}
+.wish-item{border-bottom:1px solid rgba(200,150,30,.12);padding:2.5rem 0;display:grid;grid-template-columns:80px 1fr;gap:2rem;align-items:start;opacity:0;transform:translateX(-30px);transition:opacity .7s,transform .7s;}
+.wish-item.reveal{opacity:1;transform:translateX(0);}
+.wish-no{font-family:'Cinzel Decorative',serif;font-size:3rem;color:rgba(200,150,30,.15);font-weight:900;line-height:1;padding-top:.2rem;}
+.wish-content h4{font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.25em;color:var(--gold);text-transform:uppercase;margin-bottom:.8rem;}
+.wish-content p{font-family:'Playfair Display',serif;font-size:1.2rem;line-height:1.75;color:var(--offwhite);font-style:italic;font-weight:400;}
+
+/* QUOTE BANNER */
+.quote-banner{position:relative;z-index:1;background:linear-gradient(135deg,rgba(30,22,5,.98),rgba(18,13,4,.98));border-top:1px solid rgba(200,150,30,.2);border-bottom:1px solid rgba(200,150,30,.2);padding:7rem 2rem;text-align:center;overflow:hidden;}
+.quote-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 50% 50%,rgba(200,150,30,.07),transparent);}
+.qmark{font-family:'Playfair Display',serif;font-size:10rem;line-height:0;color:var(--gold);opacity:.12;position:absolute;top:4rem;left:3rem;}
+.qmark.r{left:auto;right:3rem;transform:rotateY(180deg);}
+.quote-text{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.4rem,3.5vw,2.5rem);line-height:1.6;color:var(--cream);max-width:800px;margin:0 auto;position:relative;z-index:1;opacity:0;transform:scale(.95);transition:opacity .9s,transform .9s;}
+.quote-text.reveal{opacity:1;transform:scale(1);}
+.quote-attr{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.4em;color:var(--gold);text-transform:uppercase;margin-top:2rem;position:relative;z-index:1;opacity:0;transition:opacity 1s .3s;}
+.quote-attr.reveal{opacity:1;}
+
+/* TIMELINE */
+#timeline{background:var(--black);}
+.tl-wrap{position:relative;padding-left:3rem;border-left:1px solid rgba(200,150,30,.2);display:flex;flex-direction:column;gap:3.5rem;}
+.tl-item{position:relative;opacity:0;transform:translateX(20px);transition:opacity .7s,transform .7s;}
+.tl-item.reveal{opacity:1;transform:translateX(0);}
+.tl-dot{position:absolute;left:-3.5rem;top:.4rem;width:12px;height:12px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 20px var(--gold),0 0 40px rgba(200,150,30,.3);transition:box-shadow .3s;}
+.tl-item:hover .tl-dot{box-shadow:0 0 30px var(--gold2),0 0 60px rgba(245,200,66,.4);}
+.tl-year{font-family:'Cinzel Decorative',serif;font-size:.7rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:.5rem;}
+.tl-title{font-family:'Cinzel',serif;font-size:1.1rem;letter-spacing:.08em;color:var(--offwhite);margin-bottom:.5rem;}
+.tl-desc{font-size:.95rem;line-height:1.7;color:#8A7A52;font-weight:200;}
+
+/* COUNTDOWN */
+#countdown{position:relative;z-index:1;padding:7rem 2rem;text-align:center;background:linear-gradient(to bottom,var(--deep),var(--mid));}
+.cd-boxes{display:inline-flex;gap:2rem;margin-top:3rem;flex-wrap:wrap;justify-content:center;}
+.cd-unit{background:linear-gradient(145deg,rgba(25,20,40,.9),rgba(12,9,20,.95));border:1px solid rgba(200,150,30,.25);padding:2.5rem 2.8rem;position:relative;min-width:130px;text-align:center;transition:border-color .3s,transform .3s,box-shadow .3s;}
+.cd-unit:hover{border-color:rgba(200,150,30,.6);transform:translateY(-6px);box-shadow:0 20px 50px rgba(200,150,30,.15);}
+.cd-unit::before,.cd-unit::after{content:'';position:absolute;width:8px;height:8px;border-color:var(--gold);border-style:solid;opacity:.5;}
+.cd-unit::before{top:-1px;left:-1px;border-width:1px 0 0 1px;}
+.cd-unit::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0;}
+.cd-num{font-family:'Cinzel Decorative',serif;font-size:3.5rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold2),var(--gold3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;line-height:1;}
+.cd-lbl{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.4em;color:var(--muted);text-transform:uppercase;margin-top:.6rem;display:block;}
+.cd-sep{font-family:'Cinzel Decorative',serif;font-size:3rem;color:rgba(200,150,30,.3);align-self:center;animation:blink 1s infinite;}
+
+/* LETTER */
+#letter{background:var(--black);}
+.letter-card{max-width:740px;margin:0 auto;background:linear-gradient(145deg,rgba(22,17,35,.9),rgba(12,9,20,.95));border:1px solid rgba(200,150,30,.2);padding:4.5rem 4rem;position:relative;opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s;}
+.letter-card.reveal{opacity:1;transform:translateY(0);}
+.letter-card .c1,.letter-card .c2,.letter-card .c3,.letter-card .c4{content:'';position:absolute;width:24px;height:24px;border-color:var(--gold);border-style:solid;opacity:.4;}
+.letter-card .c1{top:-1px;left:-1px;border-width:1px 0 0 1px;}
+.letter-card .c2{top:-1px;right:-1px;border-width:1px 1px 0 0;}
+.letter-card .c3{bottom:-1px;right:-1px;border-width:0 1px 1px 0;}
+.letter-card .c4{bottom:-1px;left:-1px;border-width:0 0 1px 1px;}
+.letter-dear{font-family:'Playfair Display',serif;font-style:italic;font-size:1.4rem;color:var(--gold2);margin-bottom:1.5rem;}
+.letter-body{font-family:'Playfair Display',serif;font-size:1.05rem;line-height:1.95;color:var(--offwhite);font-weight:400;}
+.letter-body p{margin-bottom:1.4rem;}
+.letter-sign{font-family:'Playfair Display',serif;font-style:italic;font-size:1.5rem;color:var(--gold);margin-top:2rem;}
+
+/* CONFETTI */
+.conf{position:fixed;top:0;pointer-events:none;z-index:9990;border-radius:1px;animation:fall linear forwards;}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(105vh) rotate(720deg);opacity:0;}}
+
+/* BUTTON */
+.cel-btn{position:relative;display:inline-flex;align-items:center;gap:.8rem;margin-top:3rem;padding:1.2rem 4rem;font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.45em;text-transform:uppercase;color:var(--black);background:none;border:none;cursor:pointer;overflow:hidden;transition:transform .2s;}
+.cel-btn-bg{position:absolute;inset:0;background:linear-gradient(135deg,var(--gold4),var(--gold),var(--gold2),var(--gold3),var(--gold2),var(--gold),var(--gold4));background-size:300% auto;transition:background-position .5s;}
+.cel-btn:hover .cel-btn-bg{background-position:right center;}
+.cel-btn span{position:relative;z-index:1;}
+.cel-btn:hover{transform:translateY(-3px);}
+.cel-btn:active{transform:scale(.97);}
+
+/* SPARKS */
+.spark{position:fixed;width:4px;height:4px;border-radius:50%;pointer-events:none;z-index:9995;animation:sparkOut .8s ease-out forwards;}
+@keyframes sparkOut{0%{transform:translate(0,0) scale(1);opacity:1;}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0;}}
+
+/* FOOTER */
+footer{position:relative;z-index:1;text-align:center;padding:5rem 2rem 4rem;border-top:1px solid rgba(200,150,30,.1);background:var(--black);}
+.footer-monogram{font-family:'Cinzel Decorative',serif;font-size:3.5rem;font-weight:900;background:linear-gradient(135deg,var(--gold4),var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;margin-bottom:1rem;filter:drop-shadow(0 0 20px rgba(200,150,30,.2));}
+.footer-tag{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.6em;color:var(--muted);text-transform:uppercase;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:1.2rem 1.5rem;}
+  .traits-grid{grid-template-columns:1fr;}
+  .trait-card.big{grid-column:span 1;flex-direction:column;}
+  .cd-boxes{gap:1rem;}
+  .cd-unit{padding:1.8rem 1.5rem;min-width:90px;}
+  .cd-num{font-size:2rem;}
+  .letter-card{padding:3rem 1.8rem;}
+  .tl-wrap{padding-left:2rem;}
+  .tl-dot{left:-2.5rem;}
+  .nav-links{display:none;}
+  .wish-item{grid-template-columns:50px 1fr;}
+  .wish-no{font-size:2rem;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-ring"></div>
+  <div class="loader-pct" id="loaderPct">0%</div>
+  <div class="loader-text">Preparing Your Surprise</div>
+</div>
+
+<canvas id="bgCanvas"></canvas>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">✦ Samriddh</div>
+  <ul class="nav-links">
+    <li><a href="#traits">Legend</a></li>
+    <li><a href="#wishes">Wishes</a></li>
+    <li><a href="#timeline">Journey</a></li>
+    <li><a href="#countdown">Celebrate</a></li>
+    <li><a href="#letter">Letter</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <span class="hero-crown">👑</span>
+  <p class="hero-tag">A Royal Celebration · The Finest Birthday Tribute</p>
+  <h1 class="hero-name">Samriddh</h1>
+  <p class="hero-year">H A P P Y &nbsp; B I R T H D A Y</p>
+  <div class="hero-divider">
+    <div class="hline"></div>
+    <svg viewBox="0 0 24 24"><path d="M12 2L14.5 9.5H22L16 14L18.5 21.5L12 17L5.5 21.5L8 14L2 9.5H9.5Z"/></svg>
+    <div class="hline r"></div>
+  </div>
+  <p class="hero-sub">Today the world celebrates one of its finest souls.<br>A visionary. A legend. A king in every room he enters.</p>
+  <div class="hero-typed"><span id="typedText"></span><span class="cursor-blink"></span></div>
+  <button class="cel-btn" onclick="launchFireworks(event)">
+    <div class="cel-btn-bg"></div>
+    <span>🎉 &nbsp; Celebrate Now &nbsp; ✦</span>
+  </button>
+  <div class="scroll-cta">
+    <span>Discover</span>
+    <div class="scroll-bar"></div>
+  </div>
+</section>
+
+<div class="g-rule"></div>
+
+<!-- ═══ TRAITS ═══ -->
+<section class="section" id="traits">
+  <div class="section-inner">
+    <p class="sec-tag">The Legend</p>
+    <h2 class="sec-h">What Makes <em>Samriddh</em> Extraordinary</h2>
+    <div class="traits-grid">
+      <div class="trait-card big" data-tilt>
+        <span class="trait-icon">⚡</span>
+        <div class="trait-body">
+          <h3>Born to Lead</h3>
+          <p>Leadership isn't something Samriddh learned — it was forged into his very DNA. Every room he enters transforms. Every group he joins elevates. His presence is a force of nature, and his instincts are sharper than any compass.</p>
+        </div>
+        <div class="trait-num">01</div>
+      </div>
+      <div class="trait-card" data-tilt>
+        <span class="trait-icon">🔥</span>
+        <h3>Unstoppable Drive</h3>
+        <p>When Samriddh sets his mind on something, the universe simply moves aside. His ambition isn't loud — it's relentless, patient, and devastatingly effective.</p>
+        <div class="trait-num">02</div>
+      </div>
+      <div class="trait-card" data-tilt>
+        <span class="trait-icon">💎</span>
+        <h3>Rare Loyalty</h3>
+        <p>Friends like Samriddh are not found — they are gifted. He shows up without being asked, cares without keeping score, and loves without conditions.</p>
+        <div class="trait-num">03</div>
+      </div>
+      <div class="trait-card" data-tilt>
+        <span class="trait-icon">🎯</span>
+        <h3>Laser Precision</h3>
+        <p>While others see problems, Samriddh sees solutions. His mind cuts through noise like a diamond through glass — clean, fast, and perfect.</p>
+        <div class="trait-num">04</div>
+      </div>
+      <div class="trait-card" data-tilt>
+        <span class="trait-icon">😂</span>
+        <h3>The Vibe</h3>
+        <p>His energy is a frequency. His humor disarms, his laughter is contagious, and his spirit lifts every soul in a ten-mile radius.</p>
+        <div class="trait-num">05</div>
+      </div>
+      <div class="trait-card" data-tilt>
+        <span class="trait-icon">🌟</span>
+        <h3>Golden Heart</h3>
+        <p>Beneath the confidence and brilliance is a heart made of the purest gold — warm, generous, and incapable of smallness.</p>
+        <div class="trait-num">06</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="g-rule"></div>
+
+<!-- ═══ WISHES ═══ -->
+<section class="section" id="wishes">
+  <div class="section-inner">
+    <p class="sec-tag">Birthday Wishes</p>
+    <h2 class="sec-h">Seven Wishes <em>For a King</em></h2>
+    <div class="wish-list">
+      <div class="wish-item"><div class="wish-no">01</div><div class="wish-content"><h4>Success</h4><p>"May every dream you've whispered to the stars finally arrive at your doorstep — wrapped in gold, right on time, and bigger than you imagined."</p></div></div>
+      <div class="wish-item"><div class="wish-no">02</div><div class="wish-content"><h4>Joy</h4><p>"May your year overflow with the kind of joy that makes your eyes light up and your soul feel impossibly full."</p></div></div>
+      <div class="wish-item"><div class="wish-no">03</div><div class="wish-content"><h4>Courage</h4><p>"May you walk boldly toward every frontier that scares you — because that is exactly where your greatness is waiting."</p></div></div>
+      <div class="wish-item"><div class="wish-no">04</div><div class="wish-content"><h4>Love</h4><p>"May the people who love you always stay close, and may you never have to look far to find warmth and belonging."</p></div></div>
+      <div class="wish-item"><div class="wish-no">05</div><div class="wish-content"><h4>Victory</h4><p>"May every battle you face only sharpen you further, and may every victory taste even sweeter than the one before."</p></div></div>
+      <div class="wish-item"><div class="wish-no">06</div><div class="wish-content"><h4>Health</h4><p>"May your body carry you far, your mind stay clear, and your energy be as boundless as your ambition."</p></div></div>
+      <div class="wish-item"><div class="wish-no">07</div><div class="wish-content"><h4>Legacy</h4><p>"May this year be the one that changes everything — in the most magnificent, most thoroughly Samriddh way possible."</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ QUOTE BANNER ═══ -->
+<div class="quote-banner">
+  <div class="qmark">"</div>
+  <div class="qmark r">"</div>
+  <p class="quote-text">Here's to Samriddh — the rarest kind of human. May every candle you blow out tonight carry your wishes straight to the universe, and may the universe, for once, say <em style="color:var(--gold2)">yes</em> to every single one of them.</p>
+  <p class="quote-attr">— With love, on your birthday</p>
+</div>
+
+<!-- ═══ TIMELINE ═══ -->
+<section class="section" id="timeline">
+  <div class="section-inner">
+    <p class="sec-tag">The Journey</p>
+    <h2 class="sec-h">Chapters of <em>a Legend</em></h2>
+    <div class="tl-wrap">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">Chapter I</div><div class="tl-title">The Beginning of a Legend</div><div class="tl-desc">The day Samriddh arrived in this world, the universe quietly leveled up. A spark was lit that has never gone out — and never will.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">Chapter II</div><div class="tl-title">The Making of a Visionary</div><div class="tl-desc">While others were finding themselves, Samriddh was building himself — brick by brick, dream by dream, with an unshakeable certainty about who he was becoming.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">Chapter III</div><div class="tl-title">The Circle of Legends</div><div class="tl-desc">Great people find each other. And around Samriddh gathered the finest — a tribe as extraordinary as he is, held together by loyalty, laughter, and something rare: realness.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">Chapter IV</div><div class="tl-title">Victories & Milestones</div><div class="tl-desc">Every goal he set, he chased. Every barrier he faced, he dismantled. And with each achievement, the legend grew a little larger, a little brighter.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">Today ✦</div><div class="tl-title">A Birthday Worth Celebrating</div><div class="tl-desc">This is not just another year — this is the launchpad for your greatest chapter yet. Everything so far has been prologue. The real story begins now.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COUNTDOWN ═══ -->
+<div id="countdown">
+  <p class="sec-tag" style="justify-content:center;">Live Counter</p>
+  <h2 class="sec-h" style="text-align:center">Celebrating <em>Every Second</em></h2>
+  <div class="cd-boxes">
+    <div class="cd-unit"><span class="cd-num" id="cdH">00</span><span class="cd-lbl">Hours</span></div>
+    <div class="cd-sep">:</div>
+    <div class="cd-unit"><span class="cd-num" id="cdM">00</span><span class="cd-lbl">Minutes</span></div>
+    <div class="cd-sep">:</div>
+    <div class="cd-unit"><span class="cd-num" id="cdS">00</span><span class="cd-lbl">Seconds</span></div>
+    <div class="cd-sep">·</div>
+    <div class="cd-unit"><span class="cd-num" id="cdMs">000</span><span class="cd-lbl">Millisec</span></div>
+  </div>
+  <p style="margin-top:1.5rem;font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.35em;color:var(--muted);text-transform:uppercase;">Of celebrating you on this page</p>
+  <button class="cel-btn" onclick="launchFireworks(event)">
+    <div class="cel-btn-bg"></div>
+    <span>🥂 &nbsp; Toast to Samriddh &nbsp; ✦</span>
+  </button>
+</div>
+
+<div class="g-rule"></div>
+
+<!-- ═══ LETTER ═══ -->
+<section class="section" id="letter">
+  <div class="section-inner">
+    <p class="sec-tag">Personal Note</p>
+    <h2 class="sec-h" style="text-align:center">A Letter <em>to the Birthday King</em></h2>
+    <div class="letter-card">
+      <div class="c1"></div><div class="c2"></div><div class="c3"></div><div class="c4"></div>
+      <p class="letter-dear">Dear Samriddh,</p>
+      <div class="letter-body">
+        <p>There are some people who pass through your life, and then there are people who become a permanent part of it — who change how you see the world simply by being in it. You are the second kind.</p>
+        <p>You have this rare ability to make everything feel possible. When you walk into a room, the energy shifts. When you believe in something, it becomes believable. When you care about someone, they feel it in a way that is impossible to fake — because with you, nothing ever is.</p>
+        <p>On this birthday, I want you to know that every single thing you've worked for, every late night, every risk, every moment you chose courage over comfort — it has all been worth it, and it will continue to pay dividends in ways you haven't even imagined yet.</p>
+        <p>The best chapters of your story are still unwritten. And honestly? That's the most exciting thing I can think of.</p>
+        <p>So here's to you, Samriddh — the king, the friend, the legend. May this year exceed every expectation, shatter every limit, and give you every reason to smile that unforgettable smile.</p>
+      </div>
+      <p class="letter-sign">With all the love — always ✦</p>
+    </div>
+  </div>
+</section>
+
+<div class="g-rule"></div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <span class="footer-monogram">S</span>
+  <p class="footer-tag">Samriddh &nbsp;✦&nbsp; Birthday Edition &nbsp;✦&nbsp; MMXXV</p>
+  <p style="font-size:.8rem;color:rgba(139,125,85,.4);margin-top:1rem;font-family:'Raleway',sans-serif;font-weight:200;letter-spacing:.15em;">Crafted with love for someone who deserves the entire universe</p>
+  <p style="margin-top:1.5rem;opacity:.3;letter-spacing:.3em;">✦ &nbsp; ✦ &nbsp; ✦</p>
+</footer>
+
+<script>
+// ── LOADER ──
+let pct=0;
+const loaderPct=document.getElementById('loaderPct');
+const li=setInterval(()=>{
+  pct+=Math.random()*18;
+  if(pct>=100){pct=100;clearInterval(li);setTimeout(initSite,300);}
+  loaderPct.textContent=Math.floor(pct)+'%';
+},120);
+function initSite(){
+  document.getElementById('loader').classList.add('hide');
+  document.getElementById('nav').classList.add('in');
+  startTyping();
+  setTimeout(launchConfetti,900);
+}
+
+// ── CURSOR ──
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function ac(){
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+  rx+=(mx-rx)*.1;ry+=(my-ry)*.1;
+  cur2.style.left=rx+'px';cur2.style.top=ry+'px';
+  requestAnimationFrame(ac);
+})();
+document.querySelectorAll('button,a,.trait-card,.cd-unit').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='20px';cur.style.height='20px';cur2.style.width='60px';cur2.style.height='60px';cur2.style.opacity='.15';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='12px';cur.style.height='12px';cur2.style.width='44px';cur2.style.height='44px';cur2.style.opacity='.4';});
+});
+
+// ── PARTICLES ──
+const canvas=document.getElementById('bgCanvas'),ctx=canvas.getContext('2d');
+let W,H;
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize();window.addEventListener('resize',resize);
+const pts=Array.from({length:130},()=>({x:Math.random()*2000,y:Math.random()*1200,r:Math.random()*1.6+.2,sp:Math.random()*.4+.05,op:Math.random()*.5+.05,dr:(Math.random()-.5)*.15}));
+function drawBg(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    ctx.beginPath();ctx.arc(p.x%W,p.y%H,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(200,160,50,${p.op})`;ctx.fill();
+    p.y-=p.sp;p.x+=p.dr;
+    if(p.y<-5){p.y=H+5;p.x=Math.random()*W;}
+  });
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+
+// ── TYPED TEXT ──
+const phrases=["A visionary beyond compare...","A king in every room...","The definition of legendary...","Unstoppable. Brilliant. You.","Happy Birthday, Samriddh! 🥂"];
+let pi=0,ci=0,del=false;
+const typedEl=document.getElementById('typedText');
+function startTyping(){
+  function type(){
+    const ph=phrases[pi];
+    if(!del){typedEl.textContent=ph.slice(0,++ci);if(ci===ph.length){del=true;setTimeout(type,2200);return;}}
+    else{typedEl.textContent=ph.slice(0,--ci);if(ci===0){del=false;pi=(pi+1)%phrases.length;}}
+    setTimeout(type,del?45:80);
+  }
+  type();
+}
+
+// ── SCROLL REVEAL ──
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target;
+    if(el.classList.contains('traits-grid')){
+      el.querySelectorAll('.trait-card').forEach((c,i)=>setTimeout(()=>c.classList.add('reveal'),i*100));
+    } else {
+      el.classList.add('reveal');
+    }
+    obs.unobserve(el);
+  });
+},{threshold:.1});
+document.querySelectorAll('.wish-item,.tl-item,.quote-text,.quote-attr,.letter-card,.traits-grid').forEach(el=>obs.observe(el));
+
+// ── 3D TILT ──
+document.querySelectorAll('[data-tilt]').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`perspective(800px) rotateX(${-y*12}deg) rotateY(${x*12}deg) scale(1.03)`;
+    card.style.transition='transform .05s linear';
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='perspective(800px) rotateX(0deg) rotateY(0deg) scale(1)';
+    card.style.transition='transform .5s ease';
+  });
+});
+
+// ── COUNTDOWN ──
+const startTime=Date.now();
+function tick(){
+  const el=Date.now()-startTime;
+  const h=Math.floor(el/3600000);
+  const m=Math.floor((el%3600000)/60000);
+  const s=Math.floor((el%60000)/1000);
+  const ms=Math.floor(el%1000);
+  document.getElementById('cdH').textContent=String(h).padStart(2,'0');
+  document.getElementById('cdM').textContent=String(m).padStart(2,'0');
+  document.getElementById('cdS').textContent=String(s).padStart(2,'0');
+  document.getElementById('cdMs').textContent=String(ms).padStart(3,'0');
+  requestAnimationFrame(tick);
+}
+tick();
+
+// ── CONFETTI ──
+function launchConfetti(){
+  const colors=['#C8961E','#F5C842','#FDE68A','#7B5A0A','#FFD700','#FFF0A0','#FF9F43'];
+  for(let i=0;i<150;i++){
+    const el=document.createElement('div');el.className='conf';
+    const x=Math.random()*window.innerWidth;
+    const size=Math.random()*10+4;
+    const dur=Math.random()*3+2;
+    const delay=Math.random()*2;
+    el.style.cssText=`left:${x}px;top:0;width:${size}px;height:${size}px;background:${colors[~~(Math.random()*colors.length)]};border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${dur}s;animation-delay:${delay}s;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(dur+delay+.5)*1000);
+  }
+}
+
+// ── FIREWORKS ──
+function launchFireworks(e){
+  launchConfetti();
+  const colors=['#C8961E','#F5C842','#FDE68A','#FF9F43','#FFD700','#FFFFFF'];
+  const ox=e.clientX||window.innerWidth/2,oy=e.clientY||window.innerHeight/2;
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');el.className='spark';
+    const angle=Math.random()*Math.PI*2;
+    const dist=Math.random()*220+60;
+    el.style.cssText=`left:${ox}px;top:${oy}px;background:${colors[~~(Math.random()*colors.length)]};--dx:${Math.cos(angle)*dist}px;--dy:${Math.sin(angle)*dist}px;animation-duration:${Math.random()*.5+.5}s;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),1200);
+  }
+}
+
+// ── PARALLAX ──
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  const glow=document.querySelector('.hero-glow');
+  if(glow)glow.style.transform=`translate(-50%,calc(-50% + ${y*.3}px))`;
+  const name=document.querySelector('.hero-name');
+  if(name)name.style.transform=`translateY(${y*.15}px)`;
+  const nav=document.getElementById('nav');
+  nav.style.background=window.scrollY>80?'rgba(4,3,10,.95)':'';
+});
+
+// ── MICRO SPARKS on any click ──
+document.addEventListener('click',e=>{
+  for(let i=0;i<10;i++){
+    const el=document.createElement('div');el.className='spark';
+    const angle=Math.random()*Math.PI*2;
+    const dist=Math.random()*90+20;
+    el.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;background:#F5C842;--dx:${Math.cos(angle)*dist}px;--dy:${Math.sin(angle)*dist}px;animation-duration:.5s;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),600);
+  }
+});
+</script>
+</body>
+</html>
